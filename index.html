@@ -35,29 +35,29 @@
             overflow-x: hidden;
         }
 
-        /* --- НАВИГАЦИЯ (СТЕКЛЯННАЯ ПЛАШКА) --- */
+              /* --- НАВИГАЦИЯ (СТЕКЛЯННАЯ ПЛАШКА) --- */
         .glass-nav {
             position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
+            top: 20px; /* Отступ сверху, чтобы был "воздух" */
+            left: 50%; 
+            transform: translateX(-50%); /* Ставим ровно по центру экрана */
+            width: 90%; /* Ширина 90%, чтобы по бокам был воздух */
             max-width: 1200px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.15); /* Эффект матового стекла */
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50px;
-            padding: 15px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Тонкая светлая рамка */
+            border-radius: 50px; /* Красивое скругление */
+            padding: 10px 20px;
             display: flex;
-            justify-content: space-between;
+            justify-content: center; /* Ссылки ровно по центру */
             align-items: center;
             z-index: 1000;
         }
 
         .nav-links {
             display: flex;
-            gap: 30px;
+            gap: 40px; /* Расстояние между ссылками */
         }
 
         .nav-links a {
@@ -70,6 +70,24 @@
 
         .nav-links a:hover {
             color: #ccc;
+        }
+
+        /* Кнопка "Записаться" */
+        .btn-nav {
+            position: absolute; /* Оторвали от центра */
+            right: 10px; /* Прижали к правому краю плашки */
+            background-color: var(--deep-green);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-nav:hover {
+            background-color: #0f2d20;
+        }
         }
 
         .btn-nav {
