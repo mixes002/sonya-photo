@@ -1,58 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Фотограф в Уфе — Софья Щекотурова | Репортажная съёмка</title>
+<meta name="description" content="Фотограф в Уфе: репортажная съёмка спектаклей, концертов, дней рождения и событий. От 2000 ₽ в час. Запись в Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Фотограф в Уфе — Софья Щекотурова">
+<meta property="og:description" content="Живые моменты и истории. Репортажная съёмка от 2000 ₽ в час.">
+<meta property="og:image" content="images/hero.jpg">
+<meta name="theme-color" content="#1a3a32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231a3a32'/%3E%3Cpath d='M12 20s-5.5-4.4-5.5-8.6a5.5 5.5 0 1 1 11 0C17.5 15.6 12 20 12 20z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='11.2' r='2' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Photographer","name":"Софья Щекотурова","description":"Репортажная съёмка спектаклей, концертов, дней рождения и событий в Уфе.","areaServed":"Уфа","address":{"@type":"PostalAddress","addressLocality":"Уфа","addressCountry":"RU"},"priceRange":"от 2000 ₽ в час","sameAs":["https://t.me/xonyahh","https://instagram.com/xonyaphotos"]}
+</script>
 <style>
-.card-on,
-.card-on .tn-atom {
-  background-color: #1A3A32 !important;
-  transition: background-color .3s ease;
+:root{--green:#1a3a32;--btn:#1f3b32;--w:1180px;--gap:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:#111;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(var(--w),100% - 48px);margin:0 auto}
+section{scroll-margin-top:90px}
+
+/* Плашка-меню */
+.bar{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;align-items:center;gap:20px;padding:6px 6px 6px 28px;border-radius:999px;color:#fff;font-size:15px;font-weight:500;background:rgba(150,140,125,.35);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+.bar__nav{display:flex;gap:6px;margin:0 auto}
+.bar__nav a{padding:10px 16px;border-radius:999px;transition:background .2s}
+.bar__nav a:hover,.bar__nav a:active,.bar__nav a.is-active{background:rgba(235,235,235,.38)}
+.bar__btn{flex:none;padding:16px 28px;border-radius:999px;background:var(--btn);color:#fff;white-space:nowrap;transition:filter .2s}
+.bar__btn:hover{filter:brightness(1.25)}
+.bar__burger{display:none;position:relative;flex:none;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bar__burger i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s,top .25s}
+.bar__burger i:nth-child(1){top:16px}.bar__burger i:nth-child(2){top:22px}.bar__burger i:nth-child(3){top:28px}
+.bar.open .bar__burger i:nth-child(1){top:22px;transform:rotate(45deg)}
+.bar.open .bar__burger i:nth-child(2){opacity:0}
+.bar.open .bar__burger i:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* Обложка */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#f2f2ee;background:#222 url(images/hero.jpg) center 28%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 48%)}
+.hero__in{position:relative;z-index:1;padding:0 clamp(24px,5vw,72px) clamp(48px,10vh,104px)}
+.hero h1{margin:0;font-weight:700}
+.tag{display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.2em;margin-bottom:12px}
+.tag svg{width:16px;height:16px;margin-left:10px}
+.name{display:block;font-size:clamp(38px,5.4vw,86px);line-height:1.1;letter-spacing:.01em}
+.sub{margin:22px 0 0;font-size:15px;font-weight:700;letter-spacing:.2em}
+
+/* Заголовки секций */
+h2{margin:0 0 28px;font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.01em}
+.works{padding:clamp(56px,8vw,96px) 0 clamp(40px,5vw,64px)}
+
+/* Галерея */
+.row{display:flex;gap:var(--gap);margin-bottom:var(--gap)}
+.row figure{margin:0;flex:var(--ar) 1 0;aspect-ratio:var(--ar);overflow:hidden;background:#e4e4e4}
+.row img{width:100%;height:100%;object-fit:cover}
+
+/* Обо мне */
+.about{background:var(--green);color:#fff;padding:clamp(32px,5vw,56px)}
+.about h2{margin-bottom:clamp(24px,4vw,48px)}
+.about__cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.about h3{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:600}
+.about p{margin:0;font-size:15px;line-height:1.7;font-weight:400}
+
+/* Съёмки и цены */
+.prices{padding:clamp(56px,8vw,88px) 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:230px;padding:28px;background:#e9e9e9;color:#111;outline:0;cursor:default;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.card:hover,.card:focus,.card:active{background:var(--green);color:#fff}
+.card h3{margin:0 0 10px;font-size:20px;font-weight:600}
+.card p{margin:0;font-size:14px;line-height:1.55}
+.card .price{font-size:14px;font-weight:600}
+.note{margin:16px 0 0;font-size:13px;color:#555}
+
+/* Контакты */
+.contact{margin-top:clamp(56px,8vw,88px);padding:clamp(32px,5vw,56px);background:linear-gradient(135deg,#1f4036,#142c25);color:#fff}
+.contact h2{margin-bottom:clamp(28px,5vw,56px)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.link{display:block;padding:24px 28px;border-radius:18px;background:rgba(160,190,178,.28);transition:background .25s}
+.link:hover,.link:active,.link:focus-visible{background:rgba(205,212,208,.5)}
+.link small{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
+.link b{font-size:clamp(20px,2.4vw,28px);font-weight:500}
+footer{padding:36px 0 48px;font-size:13px;color:#666}
+
+/* Планшет и телефон */
+@media (max-width:980px){
+  .bar{gap:10px;padding:5px;justify-content:space-between}
+  .bar__burger{display:block;order:-1}
+  .bar__nav{display:none;position:absolute;top:calc(100% + 8px);left:0;width:min(260px,calc(100vw - 24px));margin:0;padding:8px;flex-direction:column;gap:0;border-radius:24px;background:rgba(31,59,50,.94);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .bar.open .bar__nav{display:flex}
+  .bar__nav a{padding:14px 18px;font-size:16px;border-radius:16px}
+  .about__cols,.cards,.links{grid-template-columns:1fr}
+  .about,.contact{padding:32px 24px}
 }
-.card-text-on,
-.card-text-on * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+@media (max-width:640px){
+  .wrap{width:calc(100% - 40px)}
+  .bar{left:8px;right:8px}
+  .bar__btn{padding:14px 24px;font-size:14px}
+  .row--a figure:first-child{flex:1 1 100%}
+  .row--a{flex-wrap:wrap}
+  .row--a figure:not(:first-child){flex:var(--ar) 1 0}
+  .tag{font-size:12px}
+  .sub{font-size:13px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <nav class="bar__nav" id="nav" aria-label="Меню">
+    <a href="#works">Работы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#prices">Цены</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="bar__btn" href="https://t.me/xonyahh" target="_blank" rel="noopener">Записаться</a>
+  <button class="bar__burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<main>
+  <section class="hero" aria-label="Обложка">
+    <div class="hero__in">
+      <h1>
+        <span class="tag">Фотограф
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Уфа</span>
+        <span class="name">Щекотурова Софья</span>
+      </h1>
+      <p class="sub">Живые моменты и истории</p>
+    </div>
+  </section>
+
+  <section class="works wrap" id="works">
+    <h2>Работы</h2>
+    <div class="row row--a">
+      <figure style="--ar:1.38"><img src="images/work-1.jpg" alt="Портрет девушки с кудрями, фотограф в Уфе" loading="lazy"></figure>
+      <figure style="--ar:.62"><img src="images/work-2.jpg" alt="Фигура в осеннем лесу, фотосессия в Уфе" loading="lazy"></figure>
+      <figure style="--ar:1.5"><img src="images/work-3.jpg" alt="Весёлая компания, репортажная съёмка в Уфе" loading="lazy"></figure>
+    </div>
+    <div class="row">
+      <figure style="--ar:1.45"><img src="images/work-4.jpg" alt="Девушка у заброшенной постройки, съёмка в Уфе" loading="lazy"></figure>
+      <figure style="--ar:1.6"><img src="images/work-5.jpg" alt="Концерт, репортажная съёмка в Уфе" loading="lazy"></figure>
+    </div>
+    <div class="row">
+      <figure style="--ar:.72"><img src="images/work-6.jpg" alt="Спектакль, артист на сцене, фотограф в Уфе" loading="lazy"></figure>
+      <figure style="--ar:1.25"><img src="images/work-7.jpg" alt="Объятия, репортажная съёмка события в Уфе" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="about">
+      <h2>Обо мне</h2>
+      <div class="about__cols">
+        <h3>Самое ценное — живые моменты</h3>
+        <p>Каждый раз я стараюсь уловить настоящее состояние человека, которое он испытывал в тот момент. Искренность — это красиво. В моих фотосессиях часто есть подтекст или история. Расскажите пару историй о себе, чтобы передать на снимках определённую суть. Дальше мы вместе решим, как воплотить это с помощью реквизита, локации и всего остального</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices wrap" id="prices">
+    <h2>Съёмки и цены</h2>
+    <div class="cards">
+      <article class="card" tabindex="0">
+        <div><h3>Репортажная съёмка</h3><p>Спектакли, концерты, дни рождения и другие события</p></div>
+        <div class="price">2500 ₽ в час / от 2 часов 2000 ₽ / час</div>
+      </article>
+      <article class="card" tabindex="0">
+        <div><h3>Индивидуальная съёмка</h3><p>Фотосессия с историей, реквизитом и локацией</p></div>
+        <div class="price">около 1,5 часа 2500 ₽</div>
+      </article>
+    </div>
+    <p class="note">Фотографии готовы примерно через 7 дней после съёмки</p>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact">
+      <h2>Расскажите свою историю</h2>
+      <div class="links">
+        <a class="link" href="https://t.me/xonyahh" target="_blank" rel="noopener"><small>Telegram</small><b>@xonyahh</b></a>
+        <a class="link" href="https://instagram.com/xonyaphotos" target="_blank" rel="noopener"><small>Instagram</small><b>@xonyaphotos</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Софья Щекотурова · фотограф в Уфе</footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  var cards = [
-    { bg: ".card1-bg", text: ".card1-text" },
-    { bg: ".card2-bg", text: ".card2-text" }
-  ].map(function (c) {
-    var obj = {
-      bgs: Array.prototype.slice.call(document.querySelectorAll(c.bg)),
-      texts: Array.prototype.slice.call(document.querySelectorAll(c.text))
-    };
-    obj.texts.forEach(function (t) { t.style.pointerEvents = "none"; });
-    return obj;
-  });
-
-  function setState(card, on) {
-    card.bgs.forEach(function (el) { el.classList.toggle("card-on", on); });
-    card.texts.forEach(function (el) { el.classList.toggle("card-text-on", on); });
+(function(){
+  var bar=document.getElementById('bar'),burger=document.getElementById('burger');
+  var links=[].slice.call(document.querySelectorAll('.bar__nav a'));
+  function set(o){bar.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
+  burger.addEventListener('click',function(e){e.stopPropagation();set(!bar.classList.contains('open'))});
+  links.forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('click',function(e){if(!bar.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  window.addEventListener('resize',function(){if(innerWidth>980)set(false)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+en.target.id)})}
+    })},{rootMargin:'-45% 0px -50% 0px'});
+    ['works','about','prices','contact'].forEach(function(id){io.observe(document.getElementById(id))});
   }
-
-  // Компьютер: наведение мыши
-  cards.forEach(function (card) {
-    card.bgs.forEach(function (bg) {
-      bg.addEventListener("mouseenter", function () { setState(card, true); });
-      bg.addEventListener("mouseleave", function () { setState(card, false); });
-    });
-  });
-
-  // Телефон: касание карточки включает, касание в другом месте выключает
-  var startX = 0, startY = 0;
-  document.addEventListener("touchstart", function (e) {
-    var t = e.touches[0];
-    startX = t.clientX;
-    startY = t.clientY;
-  }, { passive: true });
-
-  document.addEventListener("touchend", function (e) {
-    var t = e.changedTouches[0];
-    if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) return; // это прокрутка
-    cards.forEach(function (card) {
-      var hit = card.bgs.some(function (bg) { return bg.contains(e.target); });
-      setState(card, hit);
-    });
-  }, { passive: true });
-});
+})();
 </script>
+</body>
+</html>
