@@ -1,422 +1,58 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Фотограф Софья Щекотурова | Уфа</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        /* --- ПЕРЕМЕННЫЕ ЦВЕТА --- */
-        :root {
-            --deep-green: #163a2b; /* Глубокий зеленый */
-            --bg-dark: #111;
-            --text-light: #fff;
-            --text-dark: #111;
-            --grey-card: #f4f4f4;
-        }
+<style>
+.card-on,
+.card-on .tn-atom {
+  background-color: #1A3A32 !important;
+  transition: background-color .3s ease;
+}
+.card-text-on,
+.card-text-on * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+</style>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var cards = [
+    { bg: ".card1-bg", text: ".card1-text" },
+    { bg: ".card2-bg", text: ".card2-text" }
+  ].map(function (c) {
+    var obj = {
+      bgs: Array.prototype.slice.call(document.querySelectorAll(c.bg)),
+      texts: Array.prototype.slice.call(document.querySelectorAll(c.text))
+    };
+    obj.texts.forEach(function (t) { t.style.pointerEvents = "none"; });
+    return obj;
+  });
 
-        html {
-            scroll-behavior: smooth;
-        }
+  function setState(card, on) {
+    card.bgs.forEach(function (el) { el.classList.toggle("card-on", on); });
+    card.texts.forEach(function (el) { el.classList.toggle("card-text-on", on); });
+  }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            overflow-x: hidden;
-        }
+  // Компьютер: наведение мыши
+  cards.forEach(function (card) {
+    card.bgs.forEach(function (bg) {
+      bg.addEventListener("mouseenter", function () { setState(card, true); });
+      bg.addEventListener("mouseleave", function () { setState(card, false); });
+    });
+  });
 
-              /* --- НАВИГАЦИЯ (СТЕКЛЯННАЯ ПЛАШКА) --- */
-        .glass-nav {
-            position: fixed;
-            top: 20px; /* Отступ сверху, чтобы был "воздух" */
-            left: 50%; 
-            transform: translateX(-50%); /* Ставим ровно по центру экрана */
-            width: 90%; /* Ширина 90%, чтобы по бокам был воздух */
-            max-width: 1200px;
-            background: rgba(255, 255, 255, 0.15); /* Эффект матового стекла */
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2); /* Тонкая светлая рамка */
-            border-radius: 50px; /* Красивое скругление */
-            padding: 10px 20px;
-            display: flex;
-            justify-content: center; /* Ссылки ровно по центру */
-            align-items: center;
-            z-index: 1000;
-        }
+  // Телефон: касание карточки включает, касание в другом месте выключает
+  var startX = 0, startY = 0;
+  document.addEventListener("touchstart", function (e) {
+    var t = e.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+  }, { passive: true });
 
-        .nav-links {
-            display: flex;
-            gap: 40px; /* Расстояние между ссылками */
-        }
-
-        .nav-links a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 400;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #ccc;
-        }
-
-        /* Кнопка "Записаться" */
-        .btn-nav {
-            position: absolute; /* Оторвали от центра */
-            right: 10px; /* Прижали к правому краю плашки */
-            background-color: var(--deep-green);
-            color: #fff;
-            padding: 10px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 14px;
-            transition: background 0.3s;
-        }
-
-        .btn-nav:hover {
-            background-color: #0f2d20;
-        }
-        }
-
-        .btn-nav {
-            background-color: var(--deep-green);
-            color: #fff;
-            padding: 10px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 14px;
-            transition: background 0.3s;
-        }
-
-        .btn-nav:hover {
-            background-color: #0f2d20;
-        }
-
-        /* --- ОБЛОЖКА (HERO) --- */
-        .hero {
-            position: relative;
-            height: 100vh;
-            display: flex;
-            align-items: flex-end;
-            padding: 10% 5%;
-            /* ТУТ ТВОЕ ФОТО ОБЛОЖКИ */
-            background: url('main.jpg') center/cover no-repeat;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 70%;
-            background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-location {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .hero-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(3rem, 6vw, 6rem);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 15px;
-        }
-
-        .hero-desc {
-            font-size: 1.1rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            font-weight: 300;
-        }
-
-        /* --- СЕКЦИЯ РАБОТЫ --- */
-        .section-works {
-            padding: 100px 5%;
-            background-color: #fff;
-            color: var(--text-dark);
-        }
-
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            font-weight: 700;
-        }
-
-        .grid-works {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .grid-works img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            filter: grayscale(100%);
-            transition: 0.3s;
-        }
-
-        .grid-works img:hover {
-            filter: grayscale(0%);
-        }
-
-        /* --- СЕКЦИЯ ОБО МНЕ --- */
-        .section-about {
-            background-color: var(--deep-green);
-            padding: 100px 5%;
-            color: #fff;
-        }
-
-        .about-container {
-            display: flex;
-            gap: 50px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .about-left {
-            flex: 1;
-        }
-
-        .about-right {
-            flex: 1;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #dcdcdc;
-        }
-
-        .about-subtitle {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            margin-top: 20px;
-        }
-
-        /* --- СЕКЦИЯ ЦЕНЫ --- */
-        .section-prices {
-            padding: 100px 5%;
-            background-color: #fff;
-            color: var(--text-dark);
-        }
-
-        .price-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .price-card {
-            background-color: var(--grey-card);
-            color: var(--text-dark);
-            padding: 40px;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.4s ease;
-        }
-
-        .price-card:hover {
-            background-color: var(--deep-green);
-            color: #fff;
-        }
-
-        .price-card h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        .price-card p {
-            font-size: 0.95rem;
-            margin-bottom: 30px;
-            opacity: 0.8;
-        }
-
-        .price-cost {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .price-note {
-            font-size: 0.9rem;
-            color: #666;
-        }
-
-        /* --- СЕКЦИЯ КОНТАКТЫ --- */
-        .section-contacts {
-            background-color: var(--deep-green);
-            padding: 100px 5%;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .contact-card {
-            background-color: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 20px;
-            text-decoration: none;
-            color: #fff;
-            transition: all 0.4s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .contact-card:hover {
-            background-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-5px);
-        }
-
-        .contact-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            opacity: 0.7;
-        }
-
-        .contact-value {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        /* --- АДАПТИВНОСТЬ --- */
-        @media (max-width: 768px) {
-            .glass-nav {
-                padding: 15px;
-                width: 95%;
-            }
-            .nav-links {
-                display: none; 
-            }
-            .about-container, .price-grid, .contact-grid {
-                grid-template-columns: 1fr;
-                flex-direction: column;
-            }
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            .grid-works img {
-                height: 300px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <nav class="glass-nav">
-        <div class="nav-links">
-            <a href="#works">Работы</a>
-            <a href="#about">Обо мне</a>
-            <a href="#prices">Цены</a>
-            <a href="#contacts">Контакты</a>
-        </div>
-        <a href="https://t.me/xonyahh" target="_blank" class="btn-nav">Записаться</a>
-    </nav>
-
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                Фотограф • Уфа
-            </div>
-            <h1 class="hero-title">Щекотурова Софья</h1>
-            <p class="hero-desc">Живые моменты и истории</p>
-        </div>
-    </section>
-
-    <section class="section-works" id="works">
-        <h2 class="section-title">Работы</h2>
-        <div class="grid-works">
-            <img src="work1.jpg" alt="Фото 1">
-            <img src="work2.jpg" alt="Фото 2">
-            <img src="work3.jpg" alt="Фото 3">
-            <img src="work4.jpg" alt="Фото 4">
-            <img src="work5.jpg" alt="Фото 5">
-            <img src="work6.jpg" alt="Фото 6">
-            <img src="work7.jpg" alt="Фото 7">
-        </div>
-    </section>
-
-    <section class="section-about" id="about">
-        <div class="about-container">
-            <div class="about-left">
-                <h2 class="section-title" style="color: #fff; margin-bottom: 10px;">Обо мне</h2>
-                <div class="about-subtitle">Самое ценное —<br>живые моменты</div>
-            </div>
-            <div class="about-right">
-                <p>Каждый раз я стараюсь уловить настоящее состояние человека, которое он испытывал в тот момент. Искренность — это красиво. В моих фотосессиях часто есть подтекст или история. Расскажите пару историй о себе, чтобы передать на снимках определённую суть. Дальше мы вместе решим, как воплотить это с помощью реквизита, локации и всего остального.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-prices" id="prices">
-        <h2 class="section-title">Съёмки и цены</h2>
-        <div class="price-grid">
-            <div class="price-card">
-                <h3>Репортажная съёмка</h3>
-                <p>Спектакли, концерты, дни рождения и другие события</p>
-                <div class="price-cost">2500 ₽ в час / от 2 часов 2000 ₽ час</div>
-            </div>
-            <div class="price-card">
-                <h3>Индивидуальная съёмка</h3>
-                <p>Фотосессия с историей, реквизитом и локацией</p>
-                <div class="price-cost">около 1,5 часа 2500 ₽</div>
-            </div>
-        </div>
-        <p class="price-note">Фотографии готовы примерно через 7 дней после съёмки</p>
-    </section>
-
-    <section class="section-contacts" id="contacts">
-        <h2 class="section-title" style="color: #fff;">Расскажите свою историю</h2>
-        <div class="contact-grid">
-            <a href="https://t.me/xonyahh" target="_blank" class="contact-card">
-                <span class="contact-label">Telegram</span>
-                <span class="contact-value">@xonyahh</span>
-            </a>
-            <a href="https://instagram.com/xonyaphotos" target="_blank" class="contact-card">
-                <span class="contact-label">Instagram</span>
-                <span class="contact-value">@xonyaphotos</span>
-            </a>
-        </div>
-    </section>
-
-</body>
-</html>
+  document.addEventListener("touchend", function (e) {
+    var t = e.changedTouches[0];
+    if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) return; // это прокрутка
+    cards.forEach(function (card) {
+      var hit = card.bgs.some(function (bg) { return bg.contains(e.target); });
+      setState(card, hit);
+    });
+  }, { passive: true });
+});
+</script>
