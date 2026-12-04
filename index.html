@@ -55,10 +55,10 @@ section{scroll-margin-top:90px}
 h2{margin:0 0 28px;font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.01em}
 .works{padding:clamp(56px,8vw,96px) 0 clamp(40px,5vw,64px)}
 
-/* Галерея */
-.row{display:flex;gap:var(--gap);margin-bottom:var(--gap)}
-.row figure{margin:0;flex:var(--ar) 1 0;aspect-ratio:var(--ar);overflow:hidden;background:#e4e4e4}
-.row img{width:100%;height:100%;object-fit:cover}
+/* Галерея: фото показываются целиком, без обрезки */
+.row{display:flex;gap:var(--gap);margin-bottom:var(--gap);align-items:flex-start}
+.row figure{margin:0;flex:var(--ar) 1 0;min-width:0;overflow:hidden;background:#e4e4e4}
+.row img{display:block;width:100%;height:auto}
 
 /* Обо мне */
 .about{background:var(--green);color:#fff;padding:clamp(32px,5vw,56px)}
@@ -101,8 +101,8 @@ footer{padding:36px 0 48px;font-size:13px;color:#666}
   .wrap{width:calc(100% - 40px)}
   .bar{left:8px;right:8px}
   .bar__btn{padding:14px 24px;font-size:14px}
-  .row--a figure:first-child{flex:1 1 100%}
   .row--a{flex-wrap:wrap}
+  .row--a figure:first-child{flex:1 1 100%}
   .row--a figure:not(:first-child){flex:var(--ar) 1 0}
   .tag{font-size:12px}
   .sub{font-size:13px}
@@ -139,17 +139,17 @@ footer{padding:36px 0 48px;font-size:13px;color:#666}
   <section class="works wrap" id="works">
     <h2>Работы</h2>
     <div class="row row--a">
-      <figure style="--ar:1.38"><img src="work1.jpg" alt="Портрет девушки с кудрями, фотограф в Уфе" loading="lazy"></figure>
-      <figure style="--ar:.62"><img src="work2.jpg" alt="Фигура в осеннем лесу, фотосессия в Уфе" loading="lazy"></figure>
-      <figure style="--ar:1.5"><img src="work3.jpg" alt="Весёлая компания, репортажная съёмка в Уфе" loading="lazy"></figure>
+      <figure style="--ar:1.38"><img src="work1.jpg" alt="Портрет девушки с кудрями, фотограф в Уфе"></figure>
+      <figure style="--ar:.62"><img src="work2.jpg" alt="Фигура в осеннем лесу, фотосессия в Уфе"></figure>
+      <figure style="--ar:1.5"><img src="work3.jpg" alt="Весёлая компания, репортажная съёмка в Уфе"></figure>
     </div>
     <div class="row">
-      <figure style="--ar:1.45"><img src="work4.jpg" alt="Девушка у заброшенной постройки, съёмка в Уфе" loading="lazy"></figure>
-      <figure style="--ar:1.6"><img src="work5.jpg" alt="Концерт, репортажная съёмка в Уфе" loading="lazy"></figure>
+      <figure style="--ar:1.45"><img src="work4.jpg" alt="Девушка у заброшенной постройки, съёмка в Уфе"></figure>
+      <figure style="--ar:1.6"><img src="work5.jpg" alt="Концерт, репортажная съёмка в Уфе"></figure>
     </div>
     <div class="row">
-      <figure style="--ar:.72"><img src="work6.jpg" alt="Спектакль, артист на сцене, фотограф в Уфе" loading="lazy"></figure>
-      <figure style="--ar:1.25"><img src="work7.jpg" alt="Объятия, репортажная съёмка события в Уфе" loading="lazy"></figure>
+      <figure style="--ar:.72"><img src="work6.jpg" alt="Спектакль, артист на сцене, фотограф в Уфе"></figure>
+      <figure style="--ar:1.25"><img src="work7.jpg" alt="Объятия, репортажная съёмка события в Уфе"></figure>
     </div>
   </section>
 
@@ -193,6 +193,13 @@ footer{padding:36px 0 48px;font-size:13px;color:#666}
 
 <script>
 (function(){
+  /* Галерея: берём настоящие пропорции каждого фото, чтобы ничего не обрезалось */
+  [].slice.call(document.querySelectorAll('.row img')).forEach(function(img){
+    var fig=img.parentNode;
+    function fit(){if(img.naturalWidth&&img.naturalHeight)fig.style.setProperty('--ar',(img.naturalWidth/img.naturalHeight).toFixed(4))}
+    if(img.complete)fit();else img.addEventListener('load',fit);
+  });
+
   var bar=document.getElementById('bar'),burger=document.getElementById('burger');
   var links=[].slice.call(document.querySelectorAll('.bar__nav a'));
   function set(o){bar.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
